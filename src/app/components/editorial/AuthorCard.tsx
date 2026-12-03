@@ -13,12 +13,17 @@ export function AuthorCard({ className }: { className?: string }) {
   return (
     <div className={cx('border-t border-line pt-5', className)}>
       <div className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="grid size-9 shrink-0 place-items-center bg-ink text-[0.6875rem] font-semibold tracking-[0.08em] text-canvas"
-        >
-          VR
-        </span>
+        <img
+          src="/images/foto-profilo-autore.png"
+          srcSet="/images/foto-profilo-autore-192.png 192w, /images/foto-profilo-autore.png 1090w"
+          sizes="(min-width: 640px) 80px, 64px"
+          width={1090}
+          height={1443}
+          alt={copy.photoAlt}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-16 shrink-0 sm:w-20"
+        />
         <div>
           <p className="text-small font-medium">{site.name}</p>
           <p className="text-caption text-ink-faint">{site.role}</p>

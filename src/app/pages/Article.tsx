@@ -131,7 +131,7 @@ function ArticleView({ article }: { article: Article }) {
 
           <AuthorCard className="mt-12" />
 
-          <div className="mt-10">
+          <div className="mt-10 pb-12 sm:pb-16 lg:pb-20">
             <TextLink to="/insights">{copy.back}</TextLink>
           </div>
         </Container>

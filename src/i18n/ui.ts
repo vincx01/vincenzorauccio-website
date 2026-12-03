@@ -82,6 +82,7 @@ export const ui = {
     author: {
       about: 'Chi sono',
       contact: 'Contatti',
+      photoAlt: 'Ritratto di Vincenzo Rauccio, Consulente Blockchain.',
     },
     links: {
       default: 'Link',
@@ -168,6 +169,7 @@ export const ui = {
     author: {
       about: 'About',
       contact: 'Contact',
+      photoAlt: 'Portrait of Vincenzo Rauccio, Blockchain Consultant.',
     },
     links: {
       default: 'Links',
