@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowUpRight, FileText, Plus } from 'lucide-react'
 
 import { pressEntries, type PressWordmark } from '../../../data/press'
 import { useLocale, type Locale } from '../../../i18n/core'
@@ -14,13 +14,15 @@ const wordmarkClass: Record<PressWordmark, string> = {
   institutional: 'text-caption uppercase tracking-[0.14em] text-ink-muted',
 }
 
+/** `YYYY-MM` dates carry month and year only, so no day is displayed. */
 function formatDate(iso: string, locale: Locale) {
+  const monthOnly = iso.length === 7
   return new Intl.DateTimeFormat(locale === 'it' ? 'it-IT' : 'en-GB', {
-    day: 'numeric',
+    ...(monthOnly ? {} : { day: 'numeric' as const }),
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',
-  }).format(new Date(`${iso}T00:00:00Z`))
+  }).format(new Date(monthOnly ? `${iso}-01T00:00:00Z` : `${iso}T00:00:00Z`))
 }
 
 /**
@@ -88,10 +90,13 @@ export function PressSection() {
                   {entry.kind === 'document' && (
                     <span className="eyebrow block text-ink-faint">{copy.documentLabel}</span>
                   )}
+                  {entry.kind === 'award' && (
+                    <span className="eyebrow block text-ink-faint">{copy.awardLabel}</span>
+                  )}
                   <h3
                     className={cx(
                       'font-display text-[1.0625rem] font-medium leading-[1.35] tracking-[-0.01em] text-ink transition-colors duration-300 group-hover:text-accent-ink',
-                      entry.kind === 'document' && 'mt-2',
+                      entry.kind !== 'article' && 'mt-2',
                     )}
                   >
                     {entry.title}
@@ -109,6 +114,22 @@ export function PressSection() {
               </a>
             </li>
           ))}
+
+          <li className="min-w-0">
+            <div className="flex h-full flex-col gap-6 border border-dashed border-line p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-4">
+                <span className="eyebrow text-ink-faint">{copy.comingSoon.label}</span>
+                <Plus aria-hidden="true" className="size-4 shrink-0 text-ink-faint" />
+              </div>
+
+              <div>
+                <h3 className="font-display text-[1.0625rem] font-medium leading-[1.35] tracking-[-0.01em] text-ink">
+                  {copy.comingSoon.title}
+                </h3>
+                <p className="mt-3 text-small text-ink-muted">{copy.comingSoon.text}</p>
+              </div>
+            </div>
+          </li>
         </ul>
       </Container>
     </Section>

@@ -148,6 +148,12 @@ export const pages = {
           'Articoli, pubblicazioni e approfondimenti dedicati al mio percorso e alle mie attività.',
         external: 'Si apre in una nuova scheda',
         documentLabel: 'Documento istituzionale',
+        awardLabel: 'Profilo editoriale e premio',
+        comingSoon: {
+          label: 'Coming soon',
+          title: 'Altre pubblicazioni in arrivo',
+          text: 'Nuovi articoli, interviste e approfondimenti saranno aggiunti prossimamente.',
+        },
       },
       contact: {
         eyebrow: 'Contatti',
@@ -677,6 +683,12 @@ export const pages = {
           'Articles, publications and features covering my journey and professional activities.',
         external: 'Opens in a new tab',
         documentLabel: 'Institutional document',
+        awardLabel: 'Award profile',
+        comingSoon: {
+          label: 'Coming soon',
+          title: 'More features coming soon',
+          text: 'New articles, interviews and features will be added soon.',
+        },
       },
       contact: {
         eyebrow: 'Contact',
