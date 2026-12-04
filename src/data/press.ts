@@ -6,7 +6,7 @@
  * data verificabile non ne riportano alcuna.
  */
 
-export type PressKind = 'article' | 'document'
+export type PressKind = 'article' | 'document' | 'award'
 
 /** Trattamento tipografico della testata, usato al posto di un logo non disponibile. */
 export type PressWordmark = 'caps' | 'tight' | 'editorial' | 'institutional'
@@ -58,5 +58,15 @@ export const pressEntries: PressEntry[] = [
     wordmark: 'institutional',
     title: 'Documentazione – Commissione Innovazione ed Economia Circolare',
     href: 'https://caserta.ordingegneri.it/wp-content/uploads/sites/113/2026/04/documentazione-Commissione-Innovazione-e-Economia-circolare.pdf',
+  },
+  {
+    id: 'wealth-finance-fintech-awards-2025',
+    kind: 'award',
+    source: 'Wealth & Finance International',
+    sourceDetail: 'FinTech Awards 2025',
+    wordmark: 'editorial',
+    title: 'Most Influential FinTech Entrepreneur 2025 (Italy): Vincenzo Rauccio',
+    dateISO: '2025-09',
+    href: 'https://wealthandfinance.digital/winners/vincenzo-rauccio/',
   },
 ]
