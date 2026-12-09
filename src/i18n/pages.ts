@@ -175,13 +175,26 @@ export const pages = {
       navAria: 'Sezioni della pagina Esperienza',
       nav: [
         { id: 'esperienza', label: 'Esperienza' },
+        { id: 'conferenze', label: 'Conferenze' },
         { id: 'formazione', label: 'Formazione' },
         { id: 'certificazioni', label: 'Certificazioni' },
         { id: 'competenze', label: 'Competenze' },
         { id: 'lingue', label: 'Lingue' },
       ],
       professional: 'Esperienza professionale',
-      updated: 'Aggiornato a novembre 2026',
+      updated: 'Aggiornato a dicembre 2026',
+      speaking: {
+        eyebrow: 'Ordine degli Ingegneri · Divulgazione',
+        title: 'Conferenze e interventi',
+        intro:
+          'Attività di divulgazione e approfondimento sui temi della Blockchain, della digitalizzazione e dell’innovazione tecnologica applicata ai processi e alle infrastrutture.',
+        roleLink:
+          'Blockchain Innovation Lead — Ordine degli Ingegneri della Provincia di Caserta',
+        eventLabel: 'Convegno',
+        dateLabel: 'Data',
+        originalTitleLabel: 'Titolo originale',
+        external: 'Si apre in una nuova scheda',
+      },
       education: {
         index: '03',
         eyebrow: 'Formazione',
@@ -710,13 +723,26 @@ export const pages = {
       navAria: 'Experience page sections',
       nav: [
         { id: 'esperienza', label: 'Experience' },
+        { id: 'conferenze', label: 'Conferences' },
         { id: 'formazione', label: 'Education' },
         { id: 'certificazioni', label: 'Certifications' },
         { id: 'competenze', label: 'Skills' },
         { id: 'lingue', label: 'Languages' },
       ],
       professional: 'Professional experience',
-      updated: 'Updated November 2026',
+      updated: 'Updated December 2026',
+      speaking: {
+        eyebrow: 'Order of Engineers · Knowledge sharing',
+        title: 'Conferences & Speaking Engagements',
+        intro:
+          'Professional speaking engagements and knowledge-sharing activities focused on Blockchain, digitalisation and technological innovation across the built environment.',
+        roleLink:
+          'Blockchain Innovation Lead — Order of Engineers of the Province of Caserta',
+        eventLabel: 'Conference',
+        dateLabel: 'Date',
+        originalTitleLabel: 'Original title',
+        external: 'Opens in a new tab',
+      },
       education: {
         index: '03',
         eyebrow: 'Education',

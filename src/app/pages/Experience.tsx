@@ -2,6 +2,7 @@ import { localizedCareer, localizedRecognition, localizedSite } from '../../i18n
 import { useLocale } from '../../i18n/core'
 import { localizedPages } from '../../i18n/pages'
 import { ExperienceCard } from '../components/career/ExperienceCard'
+import { SpeakingSection } from '../components/career/SpeakingSection'
 import { Container } from '../components/layout/Container'
 import { Section } from '../components/layout/Section'
 import { SectionHeading } from '../components/layout/SectionHeading'
@@ -77,6 +78,8 @@ export function ExperiencePage() {
           </div>
         </Container>
       </Section>
+
+      <SpeakingSection />
 
       <Section id="formazione" tone="quiet">
         <Container>
