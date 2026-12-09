@@ -6,6 +6,8 @@ import type {
   SkillGroup,
 } from '../data/career'
 import { certifications as itCertifications, education as itEducation, languages as itLanguages, professionalExperience as itExperience, skillGroups as itSkills } from '../data/career'
+import type { SpeakingEngagement } from '../data/speaking'
+import { speakingEngagements as itSpeaking } from '../data/speaking'
 import type { CapabilityGroup } from '../data/site'
 import { expertise as itExpertise, site as baseSite } from '../data/site'
 import type { Project } from '../data/projects'
@@ -380,4 +382,51 @@ const recognitionContent: Record<Locale, LocalizedRecognition[]> = {
 
 export function localizedRecognition(locale: Locale): LocalizedRecognition[] {
   return recognitionContent[locale]
+}
+
+const speakingContent: Record<Locale, SpeakingEngagement[]> = {
+  it: itSpeaking,
+  en: [
+    {
+      id: 'blockchain-bim-opere-edili',
+      kicker: 'Talk',
+      title:
+        'Blockchain and BIM for the Certification of the Lifecycle of Buildings and Construction Works',
+      originalTitle: 'Blockchain e BIM per la certificazione del ciclo di vita nelle opere edili',
+      organisation: 'Order of Engineers of the Province of Caserta',
+      description:
+        'A talk on technology innovation in construction: integrating blockchain and Building Information Modeling (BIM) to certify and trace information across the lifecycle of buildings and construction works.',
+      meta: [],
+    },
+    {
+      id: 'sed-twin-digitale-edilizia',
+      kicker: 'SED Conference',
+      title:
+        'Blockchain and BIM for the Certification of the Lifecycle of Buildings and Construction Works',
+      eventTitle: 'The Digital Twin in the Future of Construction: Vision and Innovation',
+      organisation: 'SED — Digital Construction Exhibition',
+      organisationDetail: 'Official programme of the Caserta professional orders',
+      dateISO: '2026-05-22',
+      description:
+        'A presentation within the conference “The Digital Twin in the Future of Construction: Vision and Innovation”, scheduled from 2:30 to 5:30 PM and part of the official SED programme, organised within the activities of the Caserta professional orders.',
+      meta: [
+        { label: 'Presentation time', value: '3:30 PM' },
+        {
+          label: 'Venue',
+          value: 'Hall 1, A1 Expò Caserta, Viale delle Industrie 10, San Marco Evangelista, Italy',
+        },
+        { label: 'Programme affiliation', value: 'PwC Italia' },
+      ],
+      links: [
+        {
+          label: 'Official SED programme',
+          href: 'https://www.sededilizia.com/eventi/venerdi-22-maggio/',
+        },
+      ],
+    },
+  ],
+}
+
+export function localizedSpeaking(locale: Locale): SpeakingEngagement[] {
+  return speakingContent[locale]
 }
