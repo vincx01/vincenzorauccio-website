@@ -16,14 +16,25 @@ function Part({ part }: { part: RichPart }) {
   return <code>{part.text}</code>
 }
 
-export function LegalBody({ sections }: { sections: ReadonlyArray<LegalSection> }) {
+/** Stable anchor for a legal section, shared by the body and the index. */
+export function legalSectionId(index: number) {
+  return `legal-${index}`
+}
+
+export function LegalBody({
+  sections,
+  id,
+}: {
+  sections: ReadonlyArray<LegalSection>
+  id?: string
+}) {
   return (
     <>
-      {sections.map((section) => (
-        <section key={section.heading || 'intro'}>
+      {sections.map((section, index) => (
+        <section key={section.heading || 'intro'} id={id ?? legalSectionId(index)}>
           {section.heading && <h2>{section.heading}</h2>}
-          {section.paragraphs.map((paragraph, index) => (
-            <p key={index}>
+          {section.paragraphs.map((paragraph, paragraphIndex) => (
+            <p key={paragraphIndex}>
               {paragraph.map((part, partIndex) => (
                 <Part key={partIndex} part={part} />
               ))}

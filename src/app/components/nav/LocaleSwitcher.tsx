@@ -14,18 +14,17 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const copy = localizedUi(locale).language
 
   return (
-    <nav
-      aria-label={copy.label}
-      className={cx('flex shrink-0 items-center border border-line-strong', className)}
-    >
+    <nav aria-label={copy.label} className={cx('flex shrink-0 items-baseline gap-1.5', className)}>
       {locales.map((option, index) => {
         const active = option === locale
         const label = option === 'it' ? copy.it : copy.en
 
         return (
-          <span key={option} className="flex items-center">
+          <span key={option} className="flex items-baseline gap-1.5">
             {index > 0 && (
-              <span aria-hidden="true" className="h-4 w-px bg-line-strong" />
+              <span aria-hidden="true" className="text-caption text-ink-faint">
+                /
+              </span>
             )}
             <Link
               to={switchTo(option)}
@@ -36,10 +35,10 @@ export function LocaleSwitcher({ className }: { className?: string }) {
               title={label}
               onClick={() => persistLocale(option)}
               className={cx(
-                'px-2 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] transition-colors duration-300',
+                'text-[0.7rem] font-medium uppercase tracking-[0.14em] transition-colors duration-300',
                 active
-                  ? 'bg-ink text-canvas'
-                  : 'text-ink-muted hover:bg-sunken hover:text-ink',
+                  ? 'text-ink underline decoration-1 underline-offset-4'
+                  : 'text-ink-faint hover:text-ink',
               )}
             >
               {option.toUpperCase()}

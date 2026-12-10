@@ -1,3 +1,5 @@
+import OpenAI from 'openai'
+
 import type {
   AssistantError,
   AssistantFeedbackRequest,
@@ -22,7 +24,8 @@ const MAX_MESSAGE_CHARS = 1_000
 const MAX_CONVERSATION_CHARS = 8_000
 const MAX_FEEDBACK_BYTES = 16_000
 const REQUEST_TIMEOUT_MS = 22_000
-const DEFAULT_MODEL = 'gpt-4.1-mini'
+const DEFAULT_MODEL = 'gpt-5.4-mini'
+const MAX_OUTPUT_TOKENS = 600
 const DEFAULT_BASE_URL = 'https://api.openai.com/v1'
 
 interface RateBucket {
@@ -188,48 +191,86 @@ async function callProvider(
   env: AssistantEnv,
   messages: AssistantMessage[],
   context: string,
-): Promise<{ reply: string } | { error: 'provider_unavailable' | 'timeout' }> {
+): Promise<
+  | { reply: string }
+  | { error: 'provider_unavailable' | 'timeout' | 'quota_exhausted' | 'rate_limited' }
+> {
   const baseUrl = providerBaseUrl(env.OPENAI_BASE_URL)
   if (!baseUrl) return { error: 'provider_unavailable' }
+
+  const client = new OpenAI({
+    apiKey: env.OPENAI_API_KEY,
+    baseURL: baseUrl,
+    timeout: REQUEST_TIMEOUT_MS,
+    maxRetries: 0,
+  })
 
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
 
   try {
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${env.OPENAI_API_KEY}`,
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
+    const response = await client.responses.create(
+      {
         model: env.OPENAI_MODEL?.trim() || DEFAULT_MODEL,
-        temperature: 0.2,
-        max_tokens: 500,
-        messages: [{ role: 'system', content: systemPrompt(context) }, ...messages],
-      }),
-      signal: controller.signal,
-    })
+        instructions: systemPrompt(context),
+        input: messages.map((message) => ({
+          role: message.role,
+          content: message.content,
+        })),
+        max_output_tokens: MAX_OUTPUT_TOKENS,
+        // Do not keep the answer on the provider: the site does not store it.
+        store: false,
+      },
+      { signal: controller.signal },
+    )
 
-    if (!response.ok) {
-      console.error('[assistant] provider request failed', { status: response.status })
-      return { error: 'provider_unavailable' }
-    }
-
-    const payload = (await response.json().catch(() => null)) as
-      | { choices?: Array<{ message?: { content?: unknown } }> }
-      | null
-    const content = payload?.choices?.[0]?.message?.content
-    if (typeof content !== 'string' || !content.trim()) {
+    const reply = (response.output_text ?? '').trim()
+    if (!reply) {
       console.error('[assistant] provider returned an empty response')
       return { error: 'provider_unavailable' }
     }
 
-    return { reply: content.trim() }
+    return { reply }
   } catch (error) {
-    if (error instanceof DOMException && error.name === 'AbortError') {
+    const name = error instanceof Error ? error.name : ''
+    if (
+      name === 'AbortError' ||
+      name === 'TimeoutError' ||
+      name === 'APIConnectionTimeoutError' ||
+      name === 'APIUserAbortError'
+    ) {
       return { error: 'timeout' }
     }
+
+    if (error instanceof OpenAI.APIError) {
+      const details = error as { code?: unknown; type?: unknown }
+      const status = error.status
+      const code = String(details.code ?? '')
+      const type = String(details.type ?? '')
+      const quotaExhausted =
+        code === 'insufficient_quota' ||
+        code === 'credit_balance_exhausted' ||
+        type === 'insufficient_quota'
+
+      if (quotaExhausted) {
+        console.error('[assistant] provider quota exhausted', { status, code })
+        return { error: 'quota_exhausted' }
+      }
+
+      if (status === 401 || status === 403) {
+        console.error('[assistant] provider rejected the API credentials', { status, code })
+        return { error: 'provider_unavailable' }
+      }
+
+      if (status === 429) {
+        console.error('[assistant] provider rate limited the request', { status, code })
+        return { error: 'rate_limited' }
+      }
+
+      console.error('[assistant] provider request failed', { status, code, type })
+      return { error: 'provider_unavailable' }
+    }
+
     console.error('[assistant] provider request error')
     return { error: 'provider_unavailable' }
   } finally {
@@ -300,6 +341,19 @@ export async function handleAssistantRequest(
   const result = await callProvider(env, messages, context)
 
   if ('error' in result) {
+    if (result.error === 'quota_exhausted') {
+      return json(
+        errorBody('quota_exhausted', 'The AI service has temporarily reached its usage limit.'),
+        503,
+      )
+    }
+
+    if (result.error === 'rate_limited') {
+      return json(errorBody('rate_limited', 'The AI provider is rate limiting requests.'), 429, {
+        'retry-after': '30',
+      })
+    }
+
     const status = result.error === 'timeout' ? 504 : 502
     return json(
       errorBody(

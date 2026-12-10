@@ -29,7 +29,7 @@ interface ChatMessage {
   welcome?: boolean
 }
 
-type ErrorKind = 'error' | 'notConfigured' | 'rateLimited'
+type ErrorKind = 'error' | 'notConfigured' | 'rateLimited' | 'quotaExhausted'
 
 interface FeedbackEntry {
   rating: 'up' | 'down'
@@ -183,6 +183,7 @@ export function AIAssistant() {
 
       if (!response.ok) {
         if (payload?.error === 'not_configured') setError('notConfigured')
+        else if (payload?.error === 'quota_exhausted') setError('quotaExhausted')
         else if (payload?.error === 'rate_limited') setError('rateLimited')
         else setError('error')
         return

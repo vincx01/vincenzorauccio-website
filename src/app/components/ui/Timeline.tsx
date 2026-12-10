@@ -40,16 +40,19 @@ export function Timeline({ items, className }: { items: TimelineEntry[]; classNa
           whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '0px 0px -12% 0px' }}
           transition={{ duration: 0.55, delay: index * 0.08, ease: EASE_OUT }}
-          className="grid gap-2 border-b border-line py-6 md:grid-cols-12 md:gap-[var(--grid-gap)] md:py-7"
+          className="grid gap-2 border-b border-line py-6 md:grid-cols-12 md:gap-[var(--grid-gap)] md:py-8"
         >
-          <div className="flex items-center gap-3 md:col-span-3">
-            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent-ink" />
+          <div className="md:col-span-3">
             <span className="eyebrow text-ink-faint">{item.period}</span>
           </div>
           <div className="md:col-span-6">
             <h3 className="text-subtitle">{item.title}</h3>
-            {item.organisation && <p className="mt-0.5 text-small text-ink-muted">{item.organisation}</p>}
-            {item.detail && <p className="mt-2 max-w-[52ch] text-small text-ink-muted">{item.detail}</p>}
+            {item.organisation && (
+              <p className="mt-1 text-small text-ink-muted">{item.organisation}</p>
+            )}
+            {item.detail && (
+              <p className="mt-3 max-w-[52ch] text-small text-ink-muted">{item.detail}</p>
+            )}
           </div>
           {item.meta && (
             <div className="md:col-span-3 md:text-right">

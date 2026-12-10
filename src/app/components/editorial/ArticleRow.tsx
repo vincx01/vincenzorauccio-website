@@ -27,7 +27,7 @@ export function ArticleRow({ article }: { article: Article }) {
       </div>
 
       <div className="md:col-span-7">
-        <h3 className="text-subtitle transition-colors duration-300 group-hover:text-accent-ink">
+        <h3 className="font-display text-[clamp(1.2rem,1.9vw,1.5rem)] leading-[1.15] tracking-[-0.025em] transition-colors duration-300 group-hover:text-accent-ink">
           {article.title}
         </h3>
         <p className="mt-2 max-w-[62ch] text-small text-ink-muted">{article.excerpt}</p>

@@ -2,6 +2,7 @@ import { localizedProjects, localizedSite } from '../../i18n/content'
 import { useLocale } from '../../i18n/core'
 import { localizedPages } from '../../i18n/pages'
 import { Container } from '../components/layout/Container'
+import { PageIntro } from '../components/layout/PageIntro'
 import { Section } from '../components/layout/Section'
 import { Button } from '../components/ui/Button'
 import { Media } from '../components/ui/Media'
@@ -23,47 +24,30 @@ export function Projects() {
 
   return (
     <>
-      <Section spacing="none">
-        <Container width="wide" className="pt-[clamp(3rem,6vw,5rem)]">
-          <div className="flex items-center gap-4 border-t border-line pt-4">
-            <span className="eyebrow text-ink-faint">03</span>
-            <span className="eyebrow text-ink-muted">{copy.eyebrow}</span>
-          </div>
-
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
-            <div className="lg:col-span-8">
-              <h1 className="max-w-[18ch] font-display text-headline">{copy.title}</h1>
-            </div>
-            <div className="lg:col-span-4 lg:pt-2">
-              <p className="text-body text-ink-muted">{copy.lead}</p>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro index="03" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       {projects.map((project, index) => (
         <Section
           key={project.slug}
           id={project.slug}
           tone={index % 2 === 1 ? 'quiet' : 'light'}
-          className={index === 0 ? 'pt-[clamp(3rem,5vw,4rem)]' : undefined}
+          spacing={index === 0 ? 'none' : 'default'}
+          className={index === 0 ? 'pb-[var(--section-space)]' : undefined}
         >
           <Container width="wide">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-[var(--grid-gap)]">
-              <div className={index % 2 === 1 ? 'lg:order-2 lg:col-span-6 lg:col-start-7' : 'lg:col-span-6'}>
+              <div className={index % 2 === 1 ? 'lg:order-2 lg:col-span-7 lg:col-start-6' : 'lg:col-span-7'}>
                 <Media
                   src={project.image.src}
                   alt={project.image.alt}
-                  ratio="3/2"
+                  ratio="16/9"
                   priority={index === 0}
                 />
               </div>
 
               <div
                 className={
-                  index % 2 === 1
-                    ? 'lg:order-1 lg:col-span-5'
-                    : 'lg:col-span-5 lg:col-start-8'
+                  index % 2 === 1 ? 'lg:order-1 lg:col-span-4' : 'lg:col-span-4 lg:col-start-9'
                 }
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
@@ -73,18 +57,15 @@ export function Projects() {
                   <span className="eyebrow text-ink-faint">{project.year}</span>
                 </div>
 
-                <h2 className="mt-5 font-display text-title">{project.name}</h2>
-                <p className="mt-3 text-lead text-ink-muted">{project.summary}</p>
+                <h2 className="mt-5 font-display text-headline">{project.name}</h2>
+                <p className="mt-4 text-lead text-ink-muted">{project.summary}</p>
                 <p className="mt-4 text-body text-ink-muted">{project.description}</p>
 
-                <dl className="mt-7 border-t border-line">
+                <dl className="mt-8 border-t border-line">
                   {project.facts.map((fact) => (
-                    <div
-                      key={fact.label}
-                      className="grid gap-1 border-b border-line py-3 sm:grid-cols-3 sm:gap-4"
-                    >
+                    <div key={fact.label} className="border-b border-line py-3">
                       <dt className="eyebrow text-ink-faint">{fact.label}</dt>
-                      <dd className="text-small text-ink-muted sm:col-span-2">{fact.value}</dd>
+                      <dd className="mt-1 text-small text-ink-muted">{fact.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -108,7 +89,7 @@ export function Projects() {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
             <div className="lg:col-span-7">
               <p className="eyebrow text-ink-faint">{copy.contact.eyebrow}</p>
-              <h2 className="mt-4 max-w-[18ch] font-display text-title">{copy.contact.title}</h2>
+              <h2 className="mt-4 max-w-[16ch] font-display text-headline">{copy.contact.title}</h2>
               <p className="text-measure mt-5 text-lead text-ink-muted">{copy.contact.lead}</p>
             </div>
             <div className="flex flex-wrap items-start gap-3 lg:col-span-4 lg:col-start-9 lg:justify-end">

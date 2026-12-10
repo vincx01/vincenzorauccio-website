@@ -16,4 +16,12 @@ export default defineConfig({
     outDir: 'dist/vercel',
     emptyOutDir: true,
   },
+  // Solo in sviluppo: inoltra le chiamate API al backend locale
+  // (`bun run dev:api`). Non incide sulla build distribuita su Vercel.
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:8787' },
+    },
+  },
 })
