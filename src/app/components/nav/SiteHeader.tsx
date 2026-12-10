@@ -116,11 +116,11 @@ export function SiteHeader() {
       <header
         className={cx(
           'sticky top-0 z-50 border-b text-ink transition-colors duration-300',
-          scrolled ? 'border-line-strong bg-canvas/85 backdrop-blur-md' : 'border-line bg-canvas',
+          scrolled ? 'border-line-strong bg-canvas/88 backdrop-blur-md' : 'border-line bg-canvas',
         )}
       >
         <Container width="wide">
-          <div className="flex h-[var(--header-height)] items-center justify-between gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-4 xl:gap-6">
+          <div className="flex h-[var(--header-height)] items-center justify-between gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-6">
             <Link
               to="/"
               aria-label={copy.homeAria}
@@ -132,21 +132,23 @@ export function SiteHeader() {
 
             <nav
               aria-label={copy.navAria}
-              className="hidden items-center gap-4 lg:flex lg:justify-self-center xl:gap-6"
+              className="hidden items-center gap-6 lg:flex lg:justify-self-center xl:gap-8"
             >
               {primary.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.to === '/'}
-                  className={({ isActive }) => cx('link-quiet text-nav', isActive && 'text-ink')}
+                  className={({ isActive }) =>
+                    cx('link-quiet text-nav', isActive && 'text-ink')
+                  }
                 >
                   {item.label}
                 </NavLink>
               ))}
             </nav>
 
-            <div className="flex items-center gap-3 lg:col-start-3 lg:justify-self-end">
+            <div className="flex items-center gap-4 lg:col-start-3 lg:justify-self-end">
               <LocaleSwitcher className="hidden lg:flex" />
               <div className="hidden lg:flex">
                 <Button href={`mailto:${site.email}`} size="sm" arrow>
@@ -183,10 +185,10 @@ export function SiteHeader() {
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.28, ease: EASE_OUT }}
-          className="fixed inset-x-0 top-[var(--header-height)] bottom-0 z-[45] overflow-y-auto border-t border-line bg-canvas lg:hidden"
+          className="fixed inset-x-0 top-[var(--header-height)] bottom-0 z-[55] overflow-y-auto border-t border-line bg-canvas lg:hidden"
         >
-          <Container className="flex min-h-full flex-col justify-between gap-10 py-8">
-            <nav aria-label={copy.mobileNavAria} className="flex flex-col">
+          <Container className="flex min-h-full flex-col justify-between gap-10 py-6">
+            <nav aria-label={copy.mobileNavAria} className="flex flex-col border-t border-line">
               {primary.map((item, index) => (
                 <NavLink
                   key={item.to}
@@ -195,7 +197,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     cx(
-                      'flex items-baseline justify-between border-b border-line py-4 text-title transition-colors duration-300',
+                      'flex items-baseline justify-between gap-4 border-b border-line py-4 font-display text-[clamp(1.75rem,7vw,2.5rem)] leading-none tracking-[-0.035em] transition-colors duration-300',
                       isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
                     )
                   }

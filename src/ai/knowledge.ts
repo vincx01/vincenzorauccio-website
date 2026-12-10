@@ -1,5 +1,6 @@
 import type { Article, ArticleBlock } from '../data/articles'
 import { getArticles } from '../data/articles'
+import { pressEntries } from '../data/press'
 import {
   localizedCareer,
   localizedExpertise,
@@ -138,6 +139,15 @@ function addArticle(locale: KnowledgeLocale, article: Article): void {
   }
 
   flush()
+}
+
+function formatPressDate(iso: string, locale: KnowledgeLocale): string {
+  return new Intl.DateTimeFormat(locale === 'it' ? 'it-IT' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`))
 }
 
 function buildLocale(locale: KnowledgeLocale): void {
@@ -374,6 +384,28 @@ function buildLocale(locale: KnowledgeLocale): void {
       entry.title,
     )
   }
+
+  add(
+    locale,
+    'press:about',
+    isItalian ? 'Rassegna stampa' : 'In the Press',
+    '/about',
+    lines([
+      page.about.press.subtitle,
+      ...pressEntries.map((entry) =>
+        [
+          entry.source,
+          entry.sourceDetail,
+          entry.dateISO ? formatPressDate(entry.dateISO, locale) : undefined,
+          entry.title,
+          entry.href,
+        ]
+          .filter((value): value is string => Boolean(value))
+          .join(' — '),
+      ),
+    ]),
+    isItalian ? 'Chi sono — rassegna stampa' : 'About — press coverage',
+  )
 
   add(
     locale,

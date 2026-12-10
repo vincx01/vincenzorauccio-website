@@ -61,7 +61,7 @@ function ArticleView({ article }: { article: Article }) {
       <ReadingProgress />
 
       <Section spacing="none">
-        <Container width="narrow" className="pt-[clamp(2.5rem,4vw,3.5rem)]">
+        <Container width="wide" className="pt-[clamp(2.5rem,4vw,3.5rem)]">
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
             <Link to="/insights" className="link-quiet inline-flex items-center gap-2 text-small">
               <ArrowLeft aria-hidden="true" className="size-4" />
@@ -79,21 +79,22 @@ function ArticleView({ article }: { article: Article }) {
             </p>
           </div>
 
-          <h1 className="mt-8 font-display text-headline">{article.title}</h1>
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
+            <h1 className="font-display text-headline lg:col-span-9">{article.title}</h1>
+            <p className="text-caption text-ink-faint lg:col-span-3 lg:self-end lg:text-right">
+              {article.readingMinutes} {copy.readingTime}
+            </p>
+          </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-ink-faint">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-4 text-caption text-ink-faint">
             <span>{site.name}</span>
             <span aria-hidden="true">·</span>
             <time dateTime={article.publishedAt}>{article.displayDate}</time>
-            <span aria-hidden="true">·</span>
-            <span>
-              {article.readingMinutes} {copy.readingTime}
-            </span>
           </div>
         </Container>
 
         {article.image && (
-          <Container className="mt-10">
+          <Container width="wide" className="mt-10">
             <figure>
               <Media
                 src={article.image.src}
@@ -116,9 +117,9 @@ function ArticleView({ article }: { article: Article }) {
           <ArticleBody blocks={article.body} />
 
           {article.tags && article.tags.length > 0 && (
-            <ul className="mt-12 flex flex-wrap gap-2 border-t border-line pt-6">
+            <ul className="mt-12 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-6">
               {article.tags.map((tag) => (
-                <li key={tag} className="border border-line px-2.5 py-1 text-caption text-ink-muted">
+                <li key={tag} className="text-caption text-ink-muted">
                   {tag}
                 </li>
               ))}
@@ -146,7 +147,7 @@ function ArticleView({ article }: { article: Article }) {
                 {copy.all}
               </Link>
             </div>
-            <ul className="mt-4">
+            <ul className="mt-4 border-b border-line">
               {related.map((item) => (
                 <li key={item.slug}>
                   <ArticleRow article={item} />

@@ -6,6 +6,7 @@ import { LocaleLink as Link, useLocale } from '../../i18n/core'
 import { localizedPages } from '../../i18n/pages'
 import { ArticleRow } from '../components/editorial/ArticleRow'
 import { Container } from '../components/layout/Container'
+import { PageIntro } from '../components/layout/PageIntro'
 import { Section } from '../components/layout/Section'
 import { Reveal } from '../components/motion/Reveal'
 import { Button } from '../components/ui/Button'
@@ -45,26 +46,10 @@ export function Recognition() {
 
   return (
     <>
-      <Section spacing="none">
-        <Container width="wide" className="pt-[clamp(3rem,6vw,5rem)]">
-          <div className="flex items-center gap-4 border-t border-line pt-4">
-            <span className="eyebrow text-ink-faint">—</span>
-            <span className="eyebrow text-ink-muted">{copy.eyebrow}</span>
-          </div>
-
-          <div className="mt-7 grid gap-8 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
-            <div className="lg:col-span-8">
-              <h1 className="max-w-[17ch] font-display text-headline">{copy.title}</h1>
-            </div>
-            <div className="lg:col-span-4 lg:pt-2">
-              <p className="text-body text-ink-muted">{copy.lead}</p>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <PageIntro eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
 
       {recognition.map((entry) => (
-        <Section key={entry.id} spacing="none" className="pt-12">
+        <Section key={entry.id} spacing="none" className="pb-[clamp(3rem,5vw,4.5rem)]">
           <Container width="wide">
             <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
               <span className="eyebrow text-ink-muted">{entry.kind}</span>
@@ -82,9 +67,7 @@ export function Recognition() {
 
               <div className={entry.image ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-8'}>
                 <h2 className="font-display text-title">{entry.title}</h2>
-                {entry.awardTitle && (
-                  <p className="mt-2 text-lead text-ink">{entry.awardTitle}</p>
-                )}
+                {entry.awardTitle && <p className="mt-2 text-lead text-ink">{entry.awardTitle}</p>}
                 {entry.recipient && (
                   <p className="mt-3 text-small text-ink">
                     <span className="text-ink-faint">{copy.assignedTo}</span>
@@ -109,7 +92,7 @@ export function Recognition() {
                         <span>{link.label}</span>
                         <ArrowUpRight
                           aria-hidden="true"
-                          className="size-4 text-ink-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          className="size-4 text-ink-faint transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         />
                       </a>
                     </li>
@@ -127,20 +110,20 @@ export function Recognition() {
         </Section>
       ))}
 
-      <Section tone="dark" className="mt-[clamp(3rem,6vw,5rem)]">
+      <Section tone="dark">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
-            <div className="lg:col-span-5">
-              <div className="flex items-center gap-4 border-t border-line pt-4">
+            <div className="lg:col-span-6">
+              <p className="flex items-baseline gap-4 border-t border-line pt-4">
                 <span className="eyebrow text-ink-faint">{copy.speaking.index}</span>
                 <span className="eyebrow text-ink-muted">{copy.speaking.eyebrow}</span>
-              </div>
-              <h2 className="mt-6 max-w-[16ch] font-display text-title">
+              </p>
+              <h2 className="mt-6 max-w-[16ch] font-display text-headline">
                 {copy.speaking.title}
               </h2>
             </div>
 
-            <div className="lg:col-span-6 lg:col-start-7">
+            <div className="lg:col-span-5 lg:col-start-8">
               <Reveal>
                 <p className="text-lead text-ink-muted">{copy.speaking.lead}</p>
                 <p className="mt-5 text-body text-ink-muted">{copy.speaking.body}</p>
@@ -164,11 +147,9 @@ export function Recognition() {
             </Link>
           </div>
 
-          <p className="text-measure mt-5 text-body text-ink-muted">
-            {copy.publications.lead}
-          </p>
+          <p className="text-measure mt-5 text-body text-ink-muted">{copy.publications.lead}</p>
 
-          <ul className="mt-8">
+          <ul className="mt-8 border-b border-line">
             {publications.map((article) => (
               <li key={article.slug}>
                 <ArticleRow article={article} />
@@ -177,6 +158,8 @@ export function Recognition() {
           </ul>
         </Container>
       </Section>
+
+      <div className="pb-[var(--section-space-tight)]" />
     </>
   )
 }

@@ -4,8 +4,8 @@ import { localizedPages } from '../../i18n/pages'
 import { ExperienceCard } from '../components/career/ExperienceCard'
 import { SpeakingSection } from '../components/career/SpeakingSection'
 import { Container } from '../components/layout/Container'
+import { PageIntro } from '../components/layout/PageIntro'
 import { Section } from '../components/layout/Section'
-import { SectionHeading } from '../components/layout/SectionHeading'
 import { Button } from '../components/ui/Button'
 import { CapabilityList } from '../components/ui/CapabilityList'
 import { TextLink } from '../components/ui/TextLink'
@@ -35,28 +35,23 @@ export function ExperiencePage() {
 
   return (
     <>
+      <PageIntro index="02" eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+
       <Section spacing="none">
-        <Container width="wide" className="pt-[clamp(3rem,6vw,5rem)]">
-          <div className="flex items-center gap-4 border-t border-line pt-4">
-            <span className="eyebrow text-ink-faint">02</span>
-            <span className="eyebrow text-ink-muted">{copy.eyebrow}</span>
-          </div>
-
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
-            <div className="lg:col-span-8">
-              <h1 className="max-w-[18ch] font-display text-headline">{copy.title}</h1>
-            </div>
-            <div className="lg:col-span-4 lg:pt-2">
-              <p className="text-body text-ink-muted">{copy.lead}</p>
-            </div>
-          </div>
-
+        <Container width="wide" className="pb-[clamp(2rem,3vw,3rem)]">
           <nav
             aria-label={copy.navAria}
-            className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-4"
+            className="flex flex-wrap gap-x-6 gap-y-3 border-y border-line py-4"
           >
-            {copy.nav.map((section) => (
-              <a key={section.id} href={`#${section.id}`} className="link-quiet text-small">
+            {copy.nav.map((section, index) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className="group flex items-baseline gap-2 text-small text-ink-muted transition-colors duration-300 hover:text-ink"
+              >
+                <span aria-hidden="true" className="eyebrow text-ink-faint">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 {section.label}
               </a>
             ))}
@@ -64,7 +59,7 @@ export function ExperiencePage() {
         </Container>
       </Section>
 
-      <Section id="esperienza" spacing="none" className="pt-16">
+      <Section id="esperienza" spacing="none" className="pb-[clamp(3rem,5vw,4rem)]">
         <Container>
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-line pt-4">
             <h2 className="eyebrow text-ink-muted">{copy.professional}</h2>
@@ -83,102 +78,103 @@ export function ExperiencePage() {
 
       <Section id="formazione" tone="quiet">
         <Container>
-          <SectionHeading
-            index={copy.education.index}
-            eyebrow={copy.education.eyebrow}
-            title={copy.education.title}
-            description={copy.education.description}
-          />
-          <Timeline items={educationEntries} className="mt-10" />
-        </Container>
-      </Section>
-
-      <Section id="certificazioni">
-        <Container>
-          <SectionHeading
-            index={copy.certifications.index}
-            eyebrow={copy.certifications.eyebrow}
-            title={copy.certifications.title}
-            description={copy.certifications.description}
-          />
-          <ol className="mt-10 grid gap-x-10 border-t border-line sm:grid-cols-2">
-            {career.certifications.map((certification, index) => (
-              <li
-                key={certification.name}
-                className="flex items-baseline gap-4 border-b border-line py-4"
-              >
-                <span className="eyebrow shrink-0 text-ink-faint">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {certification.href ? (
-                  <a href={certification.href} className="link-quiet text-small">
-                    {certification.name}
-                  </a>
-                ) : (
-                  <span className="text-small text-ink">{certification.name}</span>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </Section>
-
-      <Section id="competenze" tone="quiet">
-        <Container>
-          <SectionHeading
-            index={copy.skills.index}
-            eyebrow={copy.skills.eyebrow}
-            title={copy.skills.title}
-            description={copy.skills.description}
-          />
-          <CapabilityList items={career.skillGroups} className="mt-10" />
-        </Container>
-      </Section>
-
-      <Section id="lingue" spacing="tight">
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
-            <div className="lg:col-span-4">
-              <div className="flex items-center gap-4 border-t border-line pt-4">
-                <span className="eyebrow text-ink-faint">{copy.languages.index}</span>
-                <span className="eyebrow text-ink-muted">{copy.languages.eyebrow}</span>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
+            <div className="lg:col-span-5">
+              <div className="flex items-baseline gap-4 border-t border-line pt-4">
+                <span className="eyebrow text-ink-muted">{copy.education.eyebrow}</span>
               </div>
-              <h2 className="mt-6 font-display text-title">{copy.languages.title}</h2>
+              <h2 className="mt-5 max-w-[14ch] font-display text-title">{copy.education.title}</h2>
+              <p className="mt-3 max-w-[42ch] text-small text-ink-muted">
+                {copy.education.description}
+              </p>
+              <Timeline items={educationEntries} className="mt-8" />
             </div>
 
-            <dl className="border-t border-line lg:col-span-7 lg:col-start-6">
-              {career.languages.map((entry) => (
-                <div
-                  key={entry.language}
-                  className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-4"
-                >
-                  <dt className="text-subtitle">{entry.language}</dt>
-                  <dd className="text-small text-ink-muted">{entry.level}</dd>
-                </div>
-              ))}
-            </dl>
+            <div id="certificazioni" className="lg:col-span-6 lg:col-start-7">
+              <div className="flex items-baseline gap-4 border-t border-line pt-4">
+                <span className="eyebrow text-ink-muted">{copy.certifications.eyebrow}</span>
+              </div>
+              <h2 className="mt-5 max-w-[14ch] font-display text-title">
+                {copy.certifications.title}
+              </h2>
+              <p className="mt-3 max-w-[42ch] text-small text-ink-muted">
+                {copy.certifications.description}
+              </p>
+              <ol className="mt-8 border-t border-line">
+                {career.certifications.map((certification, index) => (
+                  <li
+                    key={certification.name}
+                    className="flex items-baseline gap-4 border-b border-line py-3.5"
+                  >
+                    <span className="eyebrow shrink-0 text-ink-faint">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {certification.href ? (
+                      <a href={certification.href} className="link-quiet text-small">
+                        {certification.name}
+                      </a>
+                    ) : (
+                      <span className="text-small text-ink">{certification.name}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="competenze">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
+            <div className="lg:col-span-7">
+              <div className="flex items-baseline gap-4 border-t border-line pt-4">
+                <span className="eyebrow text-ink-muted">{copy.skills.eyebrow}</span>
+              </div>
+              <h2 className="mt-5 max-w-[18ch] font-display text-title">{copy.skills.title}</h2>
+              <p className="mt-3 max-w-[46ch] text-small text-ink-muted">
+                {copy.skills.description}
+              </p>
+              <CapabilityList items={career.skillGroups} className="mt-8" />
+            </div>
+
+            <div id="lingue" className="lg:col-span-4 lg:col-start-9">
+              <div className="flex items-baseline gap-4 border-t border-line pt-4">
+                <span className="eyebrow text-ink-muted">{copy.languages.eyebrow}</span>
+              </div>
+              <h2 className="mt-5 font-display text-title">{copy.languages.title}</h2>
+              <dl className="mt-8 border-t border-line">
+                {career.languages.map((entry) => (
+                  <div
+                    key={entry.language}
+                    className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-4"
+                  >
+                    <dt className="text-subtitle">{entry.language}</dt>
+                    <dd className="text-small text-ink-muted">{entry.level}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </Container>
       </Section>
 
       {recognition.length > 0 && (
-        <Section spacing="tight">
+        <Section tone="quiet" spacing="tight">
           <Container>
-            <div className="grid gap-6 border-t border-line pt-5 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
+            <div className="grid gap-8 border-t border-line pt-5 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
               <div className="lg:col-span-4">
                 <p className="eyebrow text-ink-faint">{copy.recognition.eyebrow}</p>
-                <h2 className="mt-4 max-w-[16ch] font-display text-title">
+                <h2 className="mt-4 max-w-[14ch] font-display text-title">
                   {copy.recognition.title}
                 </h2>
               </div>
-              <div className="divide-y divide-line lg:col-span-7 lg:col-start-6">
+              <div className="lg:col-span-7 lg:col-start-6">
                 {recognition.map((entry) => (
                   <div key={entry.id} className="border-t border-line py-6 first:border-t-0 first:pt-0">
                     <p className="eyebrow text-ink-faint">{entry.kind}</p>
                     <h3 className="mt-2 text-subtitle">{entry.title}</h3>
-                    {entry.awardTitle && (
-                      <p className="mt-2 text-lead text-ink">{entry.awardTitle}</p>
-                    )}
+                    {entry.awardTitle && <p className="mt-2 text-lead text-ink">{entry.awardTitle}</p>}
                     {entry.recipient && (
                       <p className="mt-2 text-small text-ink">
                         <span className="text-ink-faint">{copy.recognition.assignedTo}</span>
@@ -216,7 +212,7 @@ export function ExperiencePage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
             <div className="lg:col-span-7">
               <p className="eyebrow text-ink-faint">{copy.contact.eyebrow}</p>
-              <h2 className="mt-4 max-w-[17ch] font-display text-title">{copy.contact.title}</h2>
+              <h2 className="mt-4 max-w-[15ch] font-display text-headline">{copy.contact.title}</h2>
               <p className="text-measure mt-5 text-lead text-ink-muted">{copy.contact.lead}</p>
             </div>
             <div className="flex flex-wrap items-start gap-3 lg:col-span-4 lg:col-start-9 lg:justify-end">

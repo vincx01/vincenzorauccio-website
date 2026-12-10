@@ -17,7 +17,7 @@ export const pages = {
       hero: {
         eyebrow: 'Consulenza · Finanza · Innovazione',
         title: 'Tecnologia e finanza, dentro i processi.',
-        lead: 'In PwC Italy lavoro su trasformazione digitale e innovazione tecnologica per il settore Financial Services. Mi occupo di Blockchain, pagamenti digitali e Web3.',
+        lead: 'Sono Vincenzo Rauccio, Consulente Blockchain e speaker. In PwC Italy seguo processi di trasformazione digitale e innovazione tecnologica per il settore Financial Services.',
         primary: 'Chi sono',
         secondary: 'Scrivimi',
         facts: [
@@ -31,6 +31,28 @@ export const pages = {
         visualCaption: 'Blockchain · Pagamenti digitali · Innovazione',
       },
       disciplinesLabel: 'Consulenza e interventi',
+      areas: {
+        index: '01',
+        eyebrow: 'Ambiti professionali',
+        items: [
+          {
+            title: 'Tecnologia e trasformazione digitale',
+            text: 'Processi, sistemi e prodotti portati su basi digitali.',
+          },
+          {
+            title: 'Blockchain e Digital Assets',
+            text: 'Registri condivisi, Digital Assets e verifica crittografica.',
+          },
+          {
+            title: 'Financial Services e innovazione',
+            text: 'Pagamenti, regolamento e innovazione nei mercati finanziari.',
+          },
+        ],
+      },
+      explore: {
+        index: '02',
+        eyebrow: 'Esplora il sito',
+      },
       intro: {
         index: '01',
         eyebrow: 'Introduzione',
@@ -62,7 +84,7 @@ export const pages = {
         note: 'Dalla formazione accademica alle certificazioni, il percorso completo è nella pagina Esperienza.',
       },
       contact: {
-        index: '04',
+        index: '03',
         eyebrow: 'Contatti',
         title: 'Raccontami il contesto di cui vuoi parlare.',
         lead: 'Per una consulenza, una collaborazione o un confronto su Blockchain, pagamenti digitali e innovazione.',
@@ -80,6 +102,15 @@ export const pages = {
       eyebrow: 'Chi sono',
       title: 'Tecnologia e innovazione dentro i processi.',
       lead: 'Mi chiamo Vincenzo Rauccio. Lavoro come Consulente Blockchain e speaker. In PwC Italy seguo iniziative di trasformazione digitale per il settore Financial Services; nell’Ordine degli Ingegneri della Provincia di Caserta coordino il gruppo Blockchain.',
+      navAria: 'Sezioni della pagina Chi sono',
+      nav: [
+        { id: 'profilo', label: 'Profilo' },
+        { id: 'lavoro', label: 'Il lavoro' },
+        { id: 'competenze', label: 'Competenze' },
+        { id: 'metodo', label: 'Metodo' },
+        { id: 'riconoscimenti', label: 'Riconoscimenti' },
+        { id: 'rassegna-stampa', label: 'Stampa' },
+      ],
       imageAlt: 'Ritratto di Vincenzo Rauccio, Consulente Blockchain.',
       facts: {
         role: 'Ruolo',
@@ -565,7 +596,7 @@ export const pages = {
       hero: {
         eyebrow: 'Consulting · Finance · Innovation',
         title: 'Technology and finance, built into the process.',
-        lead: 'At PwC Italy I work on digital transformation and technology innovation for the Financial Services sector. My focus is blockchain, digital payments and Web3.',
+        lead: 'I am Vincenzo Rauccio, a Blockchain Consultant and speaker. At PwC Italy I work on digital transformation and technology innovation for the Financial Services sector.',
         primary: 'About',
         secondary: 'Get in touch',
         facts: [
@@ -579,6 +610,28 @@ export const pages = {
         visualCaption: 'Blockchain · Digital payments · Innovation',
       },
       disciplinesLabel: 'Consulting and advisory',
+      areas: {
+        index: '01',
+        eyebrow: 'Areas of work',
+        items: [
+          {
+            title: 'Technology & Digital Transformation',
+            text: 'Processes, systems and products moved onto a digital footing.',
+          },
+          {
+            title: 'Blockchain & Digital Assets',
+            text: 'Shared ledgers, digital assets and cryptographic verification.',
+          },
+          {
+            title: 'Financial Services & Innovation',
+            text: 'Payments, settlement and innovation in financial markets.',
+          },
+        ],
+      },
+      explore: {
+        index: '02',
+        eyebrow: 'Explore the site',
+      },
       intro: {
         index: '01',
         eyebrow: 'Introduction',
@@ -610,7 +663,7 @@ export const pages = {
         note: 'From academic study to professional certifications, the full background is on the Experience page.',
       },
       contact: {
-        index: '04',
+        index: '03',
         eyebrow: 'Contact',
         title: 'Tell me about the context you want to discuss.',
         lead: 'For consulting, collaboration or a conversation about blockchain, digital payments and innovation.',
@@ -628,6 +681,15 @@ export const pages = {
       eyebrow: 'About',
       title: 'Technology and innovation, inside the process.',
       lead: 'I am Vincenzo Rauccio, a Blockchain Consultant and speaker. At PwC Italy I work on digital transformation initiatives for the Financial Services sector; at the Ordine degli Ingegneri della Provincia di Caserta I lead the Blockchain working group.',
+      navAria: 'About page sections',
+      nav: [
+        { id: 'profilo', label: 'Profile' },
+        { id: 'lavoro', label: 'The work' },
+        { id: 'competenze', label: 'Expertise' },
+        { id: 'metodo', label: 'Method' },
+        { id: 'riconoscimenti', label: 'Recognition' },
+        { id: 'rassegna-stampa', label: 'Press' },
+      ],
       imageAlt: 'Portrait of Vincenzo Rauccio, Blockchain Consultant.',
       facts: {
         role: 'Role',

@@ -27,6 +27,7 @@ export const ui = {
       privacy: 'Privacy',
       cookies: 'Cookie policy',
       preferences: 'Gestisci preferenze cookie',
+      backToTop: 'Torna su',
     },
     consent: {
       bannerTitle: 'Cookie e preferenze',
@@ -69,6 +70,8 @@ export const ui = {
       selectedProjects: 'Progetti selezionati',
       imagePlaceholder: 'Immagine',
       skip: 'Vai al contenuto',
+      index: 'Indice',
+      scroll: 'Scorri',
     },
     articleRow: {
       readingTime: (minutes: number) => `${minutes} min di lettura`,
@@ -114,6 +117,7 @@ export const ui = {
       privacy: 'Privacy',
       cookies: 'Cookies',
       preferences: 'Cookie Preferences',
+      backToTop: 'Back to top',
     },
     consent: {
       bannerTitle: 'Cookies and preferences',
@@ -156,6 +160,8 @@ export const ui = {
       selectedProjects: 'Selected projects',
       imagePlaceholder: 'Image',
       skip: 'Skip to content',
+      index: 'Index',
+      scroll: 'Scroll',
     },
     articleRow: {
       readingTime: (minutes: number) => `${minutes} min read`,

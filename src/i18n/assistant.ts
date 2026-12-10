@@ -30,6 +30,8 @@ export const assistantCopy = {
     notConfigured:
       'L’assistente non è al momento disponibile. Puoi scrivere direttamente a',
     rateLimited: 'Troppe richieste. Attendi qualche istante e riprova.',
+    quotaExhausted:
+      'L’assistente ha raggiunto temporaneamente il limite di utilizzo del servizio AI. Riprova più tardi o scrivi direttamente a',
     sources: 'Fonti',
     feedback: {
       helpful: 'Risposta utile',
@@ -72,6 +74,8 @@ export const assistantCopy = {
     notConfigured:
       'The assistant is not available right now. You can write directly to',
     rateLimited: 'Too many requests. Please wait a moment and try again.',
+    quotaExhausted:
+      'The assistant has temporarily reached the AI service usage limit. Please try again later or write directly to',
     sources: 'Sources',
     feedback: {
       helpful: 'Helpful answer',

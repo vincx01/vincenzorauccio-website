@@ -19,7 +19,12 @@ export interface AssistantSuccess {
 }
 
 export interface AssistantError {
-  error: 'bad_request' | 'not_configured' | 'rate_limited' | 'provider_unavailable'
+  error:
+    | 'bad_request'
+    | 'not_configured'
+    | 'quota_exhausted'
+    | 'rate_limited'
+    | 'provider_unavailable'
   message: string
 }
 

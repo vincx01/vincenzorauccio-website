@@ -115,7 +115,7 @@ Il progetto usa:
 - **Lucide React** per le icone.
 - **Hono 4** per il Worker Cloudflare.
 - **Cloudflare Workers** e **Wrangler** per l’esecuzione e la distribuzione.
-- **OpenAI API** per le risposte dell’assistente, con chiamate esclusivamente server-side.
+- **OpenAI API** (Responses API, SDK ufficiale `openai`) per le risposte dell’assistente, con chiamate esclusivamente server-side.
 - **Bun** come package manager e runtime di sviluppo.
 
 Le dipendenze e le versioni effettive sono definite in `package.json` e `bun.lock`.
@@ -200,7 +200,10 @@ Il server di sviluppo è disponibile su `http://localhost:5173`.
 ### Comandi disponibili
 
 ```sh
-bun run dev        # server di sviluppo Vite
+bun run dev        # server di sviluppo Vite con plugin Cloudflare (richiede Node 22)
+bun run dev:api    # backend locale dell’assistente su http://127.0.0.1:8787
+bun run dev:local  # frontend Vite con proxy /api su http://127.0.0.1:5173
+bun run assistant:check  # invia le domande di collaudo all’assistente locale
 bun run typecheck  # controllo dei tipi con TypeScript
 bun run build      # build di produzione
 bun run preview    # anteprima locale della build
@@ -228,7 +231,7 @@ Le variabili sono documentate in `.env.example` (per tooling locale e Vercel) e 
 | Variabile | Obbligatoria | Uso |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | Sì per la chat | Chiave server-side del provider. Non deve mai raggiungere il browser. |
-| `OPENAI_MODEL` | No | Modello Chat Completions; default `gpt-4.1-mini`. |
+| `OPENAI_MODEL` | No | Modello usato con la Responses API; default `gpt-5.4-mini`. |
 | `OPENAI_BASE_URL` | No | Base URL compatibile OpenAI; default `https://api.openai.com/v1`. |
 | `ASSISTANT_FEEDBACK_WEBHOOK_URL` | No | Webhook che riceve i feedback in JSON, oltre ai log strutturati. |
 
@@ -254,17 +257,39 @@ Non creare un file `.env` con segreti all’interno del repository. `.env.exampl
 
 ### Provider e modello
 
-Il provider predefinito è **OpenAI**, tramite Chat Completions. Il modello predefinito è **`gpt-4.1-mini`**, configurabile con `OPENAI_MODEL`. La chiamata ha timeout di 22 secondi, `max_tokens` 500 e temperatura 0,2. Non viene simulata alcuna risposta: se `OPENAI_API_KEY` manca, l’endpoint restituisce `503` con codice `not_configured` e la UI mostra l’avviso localizzato.
+Il provider è **OpenAI**, interrogato con la **Responses API** tramite l’SDK ufficiale `openai`, sempre e solo lato server. Il modello predefinito è **`gpt-5.4-mini`** (0,75 USD per 1M token di input e 4,50 USD per 1M token di output), il modello “mini” della famiglia GPT-5.4: è la scelta conveniente per un assistente informativo con contesto recuperato. Il modello si cambia senza toccare il codice con `OPENAI_MODEL`; `gpt-5.4-nano` (0,20 / 1,25 USD) costa meno per volumi più alti.
+
+Ogni richiesta invia le regole e il contesto recuperato come `instructions`, la conversazione recente come `input`, `max_output_tokens` 600 e `store: false` per non conservare la risposta presso il provider. La chiamata ha un timeout di 22 secondi e nessun retry automatico. Non viene simulata alcuna risposta:
+
+- senza `OPENAI_API_KEY` l’endpoint restituisce `503 not_configured`;
+- con chiave non valida restituisce `502 provider_unavailable` e registra `provider rejected the API credentials` nei log;
+- con credito esaurito restituisce `503 quota_exhausted`, con un avviso localizzato distinto;
+- con il provider in timeout restituisce `504 provider_unavailable`;
+- con il rate limit del provider restituisce `429 rate_limited`.
 
 Per usare un provider compatibile OpenAI, impostare `OPENAI_BASE_URL`. In quel caso vanno verificati privacy, conservazione dei dati e condizioni del nuovo fornitore.
 
 ### Configurazione locale
 
+La chiave si inserisce una sola volta, in file locali ignorati da git:
+
+- `.env` — usato dal backend di sviluppo Bun (`bun run dev:api`);
+- `.dev.vars` — usato da Wrangler e dal plugin Cloudflare.
+
 ```sh
+cp .env.example .env
 cp .dev.vars.example .dev.vars
-# Inserire la chiave in .dev.vars, senza aggiungerlo al repository
-bun run dev
+# Inserire la stessa chiave nei due file, senza aggiungerli al repository
 ```
+
+Avvio completo in locale, con frontend e backend dell’assistente:
+
+```sh
+bun run dev:api    # backend: handler condiviso su http://127.0.0.1:8787
+bun run dev:local  # frontend Vite su http://127.0.0.1:5173, proxy /api verso il backend
+```
+
+`bun run dev` usa il plugin Cloudflare e richiede Node 22; se il plugin non riesce ad avviare workerd (errore `ECONNREFUSED ... __vite_plugin_cloudflare_get_export_types__`) si usano i due comandi qui sopra, che eseguono lo stesso handler condiviso in un piccolo server Bun (`scripts/dev-api.mjs`). La build di produzione resta `bun --bun run build`.
 
 In alternativa, per un test del solo endpoint senza chiave:
 
@@ -300,11 +325,11 @@ La chat non imposta cookie e la cronologia resta nella memoria del browser per l
 
 ### Costi indicativi
 
-Con `gpt-4.1-mini` il prezzo indicativo è **0,40 USD per 1M token di input** e **1,60 USD per 1M token di output** (verificare il listino OpenAI prima del preventivo definitivo). Una risposta tipica con contesto recuperato e cronologia breve può costare nell’ordine di **0,002–0,004 USD**; 1.000 risposte nell’ordine di **2–4 USD**, oltre a eventuali costi di hosting e al costo del webhook se configurato. Il retrieval lessicale non aggiunge costi di embedding.
+Con `gpt-5.4-mini` il prezzo indicativo è **0,75 USD per 1M token di input** e **4,50 USD per 1M token di output** (verificare il listino OpenAI prima del preventivo definitivo). Una risposta tipica con contesto recuperato e cronologia breve (circa 1.500 token di input e 300 di output) costa nell’ordine di **0,0025 USD**; 1.000 risposte nell’ordine di **2,5–5 USD**, oltre a eventuali costi di hosting e al costo del webhook se configurato. Il retrieval lessicale non aggiunge costi di embedding. Con `gpt-5.4-nano` il costo per risposta scende a circa un quarto.
 
 ### Verifica
 
-I test locali devono coprire apertura/chiusura, layout desktop/tablet/mobile, invio, errori di configurazione e rete, feedback positivo/negativo, IT/EN, fonti e assenza di sovrapposizioni. Le risposte fondate sul sito richiedono una chiave API reale: senza chiave si può verificare il comportamento `503`, non la qualità delle risposte del modello.
+I test locali devono coprire apertura/chiusura, layout desktop/tablet/mobile, invio, errori di configurazione e rete, feedback positivo/negativo, IT/EN, fonti e assenza di sovrapposizioni. Le risposte fondate sul sito richiedono una chiave API valida **con credito disponibile**: senza credito il provider risponde `429 insufficient_quota` e l’endpoint restituisce `503 quota_exhausted`. Con lo stack locale attivo, `bun run assistant:check` invia le domande di collaudo (profilo, percorso, PwC, Blockchain, Synclin, riconoscimenti, contatti, IT/EN) a `http://127.0.0.1:8787` e stampa risposta, fonti ed esito. La rassegna stampa è inclusa nell’indice di conoscenza (`src/ai/knowledge.ts`).
 
 ## Deploy su Vercel
 

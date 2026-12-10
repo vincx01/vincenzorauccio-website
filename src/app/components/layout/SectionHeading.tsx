@@ -4,8 +4,7 @@ import { cx } from '../../lib/cx'
 
 /**
  * The section heading pattern used across the whole site: an index and eyebrow
- * above a hairline, a display title, an optional description and a trailing
- * action that aligns to the right on desktop.
+ * above a hairline, a display title and an optional description aligned right.
  */
 export function SectionHeading({
   id,
@@ -30,24 +29,30 @@ export function SectionHeading({
   const descriptionId = id && description ? `${id}-description` : undefined
 
   return (
-    <div className={cx('grid gap-8 lg:grid-cols-12 lg:gap-[var(--grid-gap)]', className)}>
-      <div className="lg:col-span-8">
-        {(index || eyebrow) && (
-          <div className="mb-6 flex items-center gap-4 border-t border-line pt-4">
+    <div className={className}>
+      {(index || eyebrow || action) && (
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-t border-line pt-4">
+          <p className="flex items-baseline gap-4">
             {index && <span className="eyebrow text-ink-faint">{index}</span>}
             {eyebrow && <span className="eyebrow text-ink-muted">{eyebrow}</span>}
-          </div>
-        )}
-        <Tag id={id} className={level === 1 ? 'text-headline' : 'text-title'}>
+          </p>
+          {action && <div className="text-small">{action}</div>}
+        </div>
+      )}
+
+      <div className={cx('mt-7 grid gap-6', description ? 'lg:grid-cols-12 lg:gap-[var(--grid-gap)]' : undefined)}>
+        <Tag id={id} className={cx('font-display text-title', description ? 'lg:col-span-7' : undefined)}>
           {title}
         </Tag>
         {description && (
-          <p id={descriptionId} className="text-measure mt-5 text-lead text-ink-muted">
+          <p
+            id={descriptionId}
+            className="text-measure text-body text-ink-muted lg:col-span-4 lg:col-start-9 lg:self-end"
+          >
             {description}
           </p>
         )}
       </div>
-      {action && <div className="flex items-start lg:col-span-4 lg:justify-end lg:pt-1">{action}</div>}
     </div>
   )
 }

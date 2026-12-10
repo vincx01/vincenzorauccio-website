@@ -185,6 +185,10 @@ export function retrieveChunks(
   const limit = options.limit ?? 6
   const maxCharacters = options.maxCharacters ?? 9_000
   const seen = new Set<string>()
+  // Keep the context varied: long articles are split into many passages, and
+  // without this cap a single article could fill the whole context for a
+  // question that the profile or experience pages answer better.
+  const perDocument = new Map<string, number>()
   const results: KnowledgeChunk[] = []
   let characters = 0
 
@@ -207,9 +211,14 @@ export function retrieveChunks(
     const key = `${entry.chunk.path}|${entry.chunk.section ?? entry.chunk.title}`
     if (seen.has(key)) continue
 
+    const documentKey = `${entry.chunk.path}|${entry.chunk.title}`
+    const usedFromDocument = perDocument.get(documentKey) ?? 0
+    if (usedFromDocument >= 2) continue
+
     if (results.length >= limit || characters + entry.chunk.text.length > maxCharacters) break
 
     seen.add(key)
+    perDocument.set(documentKey, usedFromDocument + 1)
     results.push(entry.chunk)
     characters += entry.chunk.text.length
   }
