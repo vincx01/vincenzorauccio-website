@@ -6,6 +6,7 @@ import { useLocale } from '../../../i18n/core'
 import { localizedPages } from '../../../i18n/pages'
 import { localizedUi } from '../../../i18n/ui'
 import { EASE_OUT } from '../../lib/motion'
+import { NameV } from '../brand/NameMark'
 import { Container } from '../layout/Container'
 import { Section } from '../layout/Section'
 import { Button } from '../ui/Button'
@@ -23,6 +24,7 @@ export function Hero() {
   const site = localizedSite(locale)
   const ui = localizedUi(locale).common
   const [first, ...rest] = site.name.split(' ')
+  const firstTail = first.slice(1)
   const last = rest.join(' ')
 
   const rise = (delay: number) =>
@@ -53,7 +55,7 @@ export function Hero() {
             <span aria-hidden="true" className="block">
               <span className="block overflow-hidden pb-[0.06em]">
                 <motion.span {...rise(0)} className="display-name block">
-                  {first}
+                  <NameV />{firstTail}
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">

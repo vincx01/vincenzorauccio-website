@@ -3,6 +3,7 @@ import { ArrowUp } from 'lucide-react'
 import { localizedNav, localizedSite } from '../../../i18n/content'
 import { LocaleLink as Link, useLocale } from '../../../i18n/core'
 import { localizedUi } from '../../../i18n/ui'
+import { NameMark } from '../brand/NameMark'
 import { useConsent } from '../consent/CookieConsent'
 import { Container } from '../layout/Container'
 
@@ -67,7 +68,9 @@ export function SiteFooter() {
 
           <div className="flex flex-col justify-between gap-6 lg:col-span-3">
             <div>
-              <p className="eyebrow text-ink-faint">{site.name}</p>
+              <p className="eyebrow text-ink-faint">
+                <NameMark name={site.name} />
+              </p>
               <p className="mt-3 text-small text-ink-muted">{site.descriptor}</p>
             </div>
             <a
@@ -84,7 +87,9 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-3 py-5 text-caption text-ink-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Vincenzo Rauccio</p>
+          <p>
+            © {year} <NameMark name={site.name} />
+          </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link to="/privacy" className="link-quiet text-caption">
               {copy.privacy}
@@ -103,7 +108,7 @@ export function SiteFooter() {
           className="select-none overflow-hidden border-t border-line pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-4 sm:pb-6"
         >
           <p className="font-display text-[clamp(2.1rem,8.4vw,7rem)] leading-[0.9] tracking-[-0.055em] text-ink">
-            Vincenzo Rauccio
+            <NameMark name={site.name} />
           </p>
         </div>
       </Container>

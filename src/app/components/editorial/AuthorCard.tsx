@@ -3,6 +3,7 @@ import { LocaleLink as Link, useLocale } from '../../../i18n/core'
 import { localizedUi } from '../../../i18n/ui'
 import { cx } from '../../lib/cx'
 import { linkedInUrl } from '../../lib/site-links'
+import { NameMark } from '../brand/NameMark'
 
 /** Author block built only from published profile facts. */
 export function AuthorCard({ className }: { className?: string }) {
@@ -25,7 +26,9 @@ export function AuthorCard({ className }: { className?: string }) {
           className="h-auto w-18 shrink-0 sm:w-22"
         />
         <div>
-          <p className="font-display text-subtitle leading-none">{site.name}</p>
+          <p className="font-display text-subtitle leading-none">
+            <NameMark name={site.name} />
+          </p>
           <p className="mt-1.5 text-caption text-ink-faint">{site.role}</p>
         </div>
       </div>

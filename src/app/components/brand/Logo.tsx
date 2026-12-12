@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { localizedSite } from '../../../i18n/content'
 import { useLocale } from '../../../i18n/core'
 import { cx } from '../../lib/cx'
+import { NameMark } from './NameMark'
 
 /**
  * Marchio ufficiale VR. L’immagine originale viene usata così com’è, senza
@@ -49,7 +50,10 @@ export function Logo({
 
       {showText && (
         <span className="flex min-w-0 flex-col leading-none">
-          <span className="truncate text-[0.9375rem] font-medium tracking-[-0.01em]">{site.name}</span>
+          <NameMark
+            name={site.name}
+            className="truncate text-[0.9375rem] font-medium tracking-[-0.01em]"
+          />
           <span className="mt-1 hidden text-[0.5625rem] uppercase tracking-[0.18em] text-ink-faint sm:block">
             {site.positioning}
           </span>

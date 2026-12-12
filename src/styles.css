@@ -356,6 +356,12 @@
     }
   }
 
+  /* Optical kerning of the name: the dot of the "i" must clear the apex of
+     the "V". The gap is in em, so it scales with every display size. */
+  .name-mark__v {
+    padding-inline-end: 0.032em;
+  }
+
   /* The name is the identity: set as a masthead, not as a page title. */
   .display-name {
     font-family: var(--font-display);
