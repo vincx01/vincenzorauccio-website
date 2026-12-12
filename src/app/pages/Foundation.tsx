@@ -4,6 +4,7 @@ import { localizedExpertise, localizedSite } from '../../i18n/content'
 import { useLocale } from '../../i18n/core'
 import { foundationContent } from '../../i18n/foundation'
 import { cx } from '../lib/cx'
+import { NameMark } from '../components/brand/NameMark'
 import { Container } from '../components/layout/Container'
 import { Section } from '../components/layout/Section'
 import { SectionHeading } from '../components/layout/SectionHeading'
@@ -114,7 +115,9 @@ export function Foundation() {
         <Container width="wide" className="relative py-[clamp(4.5rem,9vw,8rem)]">
           <Reveal>
             <Eyebrow className="text-ink-faint">{page.eyebrow}</Eyebrow>
-            <h1 className="mt-8 font-display text-display">{site.name}</h1>
+            <h1 className="mt-8 font-display text-display">
+              <NameMark name={site.name} />
+            </h1>
             <p className="mt-7 font-display text-subtitle text-ink-muted">{site.positioning}</p>
             <p className="text-measure mt-6 text-body text-ink-muted">{page.heroLead}</p>
           </Reveal>
@@ -215,7 +218,9 @@ export function Foundation() {
                   <p className="mt-2 text-caption text-ink-faint">{spec.spec}</p>
                   <code className="mt-1 block font-mono text-[0.6875rem] text-ink-faint">{spec.token}</code>
                 </div>
-                <div className={cx('md:col-span-9', spec.className)}>{spec.sample}</div>
+                <div className={cx('md:col-span-9', spec.className)}>
+                  {spec.sample === site.name ? <NameMark name={site.name} /> : spec.sample}
+                </div>
               </Reveal>
             ))}
           </div>

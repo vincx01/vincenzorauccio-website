@@ -10,6 +10,7 @@ import { categorySlug } from '../../data/articles/utils'
 import { localizedSite } from '../../i18n/content'
 import { LocaleLink as Link, useLocale } from '../../i18n/core'
 import { localizedPages } from '../../i18n/pages'
+import { NameMark } from '../components/brand/NameMark'
 import { ArticleBody } from '../components/editorial/ArticleBody'
 import { ArticleRow } from '../components/editorial/ArticleRow'
 import { AuthorCard } from '../components/editorial/AuthorCard'
@@ -87,7 +88,9 @@ function ArticleView({ article }: { article: Article }) {
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-4 text-caption text-ink-faint">
-            <span>{site.name}</span>
+            <span>
+              <NameMark name={site.name} />
+            </span>
             <span aria-hidden="true">·</span>
             <time dateTime={article.publishedAt}>{article.displayDate}</time>
           </div>
