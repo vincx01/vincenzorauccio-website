@@ -8,8 +8,8 @@ import { useConsent } from '../consent/CookieConsent'
 import { Container } from '../layout/Container'
 
 /**
- * Footer in three areas: contact, navigation and legal. The name closes the
- * page as a masthead, the same device that opens the homepage.
+ * Footer in two areas: contact and navigation, with the legal line below. The
+ * name closes the page as a masthead, the same device that opens the homepage.
  */
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -23,7 +23,7 @@ export function SiteFooter() {
     <footer data-surface="dark" className="bg-canvas text-ink">
       <Container width="wide" className="pt-[clamp(3rem,5vw,4.5rem)]">
         <div className="grid gap-10 border-b border-line pb-10 lg:grid-cols-12 lg:gap-[var(--grid-gap)]">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-7">
             <p className="eyebrow text-ink-faint">{copy.contactLabel}</p>
             <a
               href={`mailto:${site.email}`}
@@ -47,8 +47,20 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <nav aria-label={copy.navAria} className="lg:col-span-4">
-            <p className="eyebrow text-ink-faint">{copy.navLabel}</p>
+          <nav aria-label={copy.navAria} className="lg:col-span-5">
+            <div className="flex items-baseline justify-between gap-4">
+              <p className="eyebrow text-ink-faint">{copy.navLabel}</p>
+              <a
+                href="#main-content"
+                className="group inline-flex w-fit items-center gap-2 text-caption uppercase tracking-[0.16em] text-ink-muted transition-colors duration-300 hover:text-ink"
+              >
+                <ArrowUp
+                  aria-hidden="true"
+                  className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
+                />
+                {copy.backToTop}
+              </a>
+            </div>
             <ul className="mt-4 flex flex-col border-t border-line">
               {footer.map((item, index) => (
                 <li key={item.to} className="border-b border-line">
@@ -65,25 +77,6 @@ export function SiteFooter() {
               ))}
             </ul>
           </nav>
-
-          <div className="flex flex-col justify-between gap-6 lg:col-span-3">
-            <div>
-              <p className="eyebrow text-ink-faint">
-                <NameMark name={site.name} />
-              </p>
-              <p className="mt-3 text-small text-ink-muted">{site.descriptor}</p>
-            </div>
-            <a
-              href="#main-content"
-              className="group inline-flex w-fit items-center gap-2 text-caption uppercase tracking-[0.16em] text-ink-muted transition-colors duration-300 hover:text-ink"
-            >
-              <ArrowUp
-                aria-hidden="true"
-                className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
-              />
-              {copy.backToTop}
-            </a>
-          </div>
         </div>
 
         <div className="flex flex-col gap-3 py-5 text-caption text-ink-faint sm:flex-row sm:items-center sm:justify-between">
